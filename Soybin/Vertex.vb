@@ -251,7 +251,13 @@ Public Class Vertex
             Next
             command += "]"
         End If
-        command += "} 0 0 0 0 0 0 0 0 force @a " + Tag
+        command += "} "
+        If Point1.Count > 0 Then
+            command += Point1(0).X.ToString("F" + CStr(precision)) + " " + Point1(0).Y.ToString("F" + CStr(precision)) + " " + Point1(0).Z.ToString("F" + CStr(precision))
+        Else
+            command += "0 0 0"
+        End If
+        command += " 0 0 0 0 0 force @a " + Tag
         Return command
     End Function
 End Class
